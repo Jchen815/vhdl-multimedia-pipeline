@@ -1,6 +1,6 @@
 # 128-bit multimedia processor pipeline
 
-**Jackson Chen and Justin Fung · ESE 345 · Part 2**
+**ESE 345 · Part 2 · Team project**
 
 This four-stage VHDL processor executes 25-bit instructions on 128-bit data. The project pairs a Python assembler with a self-checking testbench and a cycle-by-cycle simulation trace.
 

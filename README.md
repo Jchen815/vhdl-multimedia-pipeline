@@ -22,17 +22,14 @@ python assembler.py program.asm -o assembled.txt
 
 Compare the output with [program.txt](program.txt), which contains 50 binary words of 25 bits each. For example, the first instruction in [program.asm](program.asm) loads 3 into lane 2 of register 13.
 
-## Simulate with GHDL
+## Simulate with Aldec Active-HDL
 
-Run in a separate build directory to keep the supplied trace intact.
+This project was simulated in **Aldec Active-HDL**. The supplied [120-cycle trace](pipeline_results.txt) records the pipeline state at each rising clock edge.
 
-~~~sh
-mkdir build
-cd build
-ghdl -a --std=08 ../multimedia_alu.vhd ../multimedia_pipeline.vhd ../tb_multimedia_pipeline.vhd
-ghdl -e --std=08 tb_multimedia_pipeline
-ghdl -r --std=08 tb_multimedia_pipeline --assert-level=error --wave=pipeline.ghw
-~~~
+1. Create a VHDL design in Active-HDL. Use a separate working directory so the testbench preserves the original trace.
+2. Compile `multimedia_alu.vhd`, `multimedia_pipeline.vhd` and `tb_multimedia_pipeline.vhd` in that order into the same work library.
+3. Select `tb_multimedia_pipeline` as the simulation top level, initialize the simulation and run until the testbench stops the clock.
+4. Check the console for assertion failures and compare the generated `pipeline_results.txt` with the supplied trace.
 
 The [testbench](tb_multimedia_pipeline.vhd) uses embedded test vectors. Editing the assembly file alone does not change those vectors. Assertions check pipeline fill, register writes, operation coverage, NOP behavior and the completion pulse.
 
